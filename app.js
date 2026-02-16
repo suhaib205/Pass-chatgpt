@@ -1,4 +1,4 @@
-// ====== Simple SPA Router (GitHub Pages friendly) ======
+// ====== Views ======
 const views = {
   landing: document.getElementById("view-landing"),
   dashboard: document.getElementById("view-dashboard"),
@@ -6,414 +6,350 @@ const views = {
   subject: document.getElementById("view-subject"),
   quiz: document.getElementById("view-quiz"),
 };
-
 function showView(name) {
   Object.values(views).forEach(v => v.classList.add("hidden"));
   views[name].classList.remove("hidden");
 }
 
-// ====== Mock Data ======
-const DATA = {
-  user: { name: "Student" },
-  dashboard: {
-    answered: 278,
-    accuracy: 30,
-    chaptersDone: 5,
-    xpTotal: 240,
-    xpLevel: 2,
-    xpNext: 300,
-    streakDays: 3,
-    goalDone: 10,
-    goalTarget: 20,
-    continueMeta: "Maternity • Chapter 1 • 49 remaining",
-    weakAreas: [
-      { label: "Chapter 6", subject: "Pediatric", accuracy: 22 },
-      { label: "Fundamentals", subject: "Fundamentals of Nursing", accuracy: 28 },
-      { label: "Chapter 1", subject: "Maternity", accuracy: 31 },
-    ],
-    recent: [
-      { chapter: "Chapter 3", subject: "Pediatric", progress: 50, action: "resume" },
-      { chapter: "Chapter 6", subject: "Maternity", progress: 29, action: "review" },
-      { chapter: "Chapter 5", subject: "Maternity", progress: 26, action: "review" },
-    ],
+// ====== i18n ======
+const LS_LANG = "medquiz_lang";
+
+const I18N = {
+  ar: {
+    brand_tag: "Nursing • Exam Prep",
+    nav_dashboard: "لوحة التحكم",
+    nav_subjects: "المواد",
+    nav_try: "جرّب سؤال",
+    cta_start: "ابدأ الآن",
+
+    trusted: "موثوق من +50,000 طالب تمريض",
+    hero_title_1: "حضّر لمزاولة التمريض",
+    hero_title_2: "بثقة وذكاء",
+    hero_sub: "أسئلة تفاعلية + تتبع تقدّم + توصيات ذكية تساعدك تتجاوز الامتحان من أول محاولة.",
+    hero_btn_1: "ابدأ مجانًا",
+    hero_btn_2: "جرّب سؤال الآن",
+    b1: "✅ 5,000+ سؤال",
+    b2: "📈 تحليلات مباشرة",
+    b3: "🎯 خطة دراسة شخصية",
+    preview_track: "متابعة",
+    preview_done: "32% مكتمل",
+    preview_acc: "الدقة",
+    preview_note: "واجهة “Premium” تمريضية جاهزة للربط لاحقًا مع قاعدة بيانات.",
+
+    dash_title: "لوحة التحكم",
+    dash_sub: "ملخص سريع لتقدمك",
+    go_subjects: "اذهب للمواد",
+    answered: "الأسئلة المجابة",
+    accuracy: "الدقة",
+    streak: "Streak",
+    continue_title: "تابع من آخر مكان",
+    continue_btn: "Continue",
+
+    back_dash: "رجوع للوحة التحكم",
+    back_to_dash_btn: "Back to Dashboard",
+    subjects_title: "مواد التمريض",
+    subjects_sub: "اختر مادة وابدأ المذاكرة",
+    back_subjects: "رجوع للمواد",
+
+    chapters: "الفصول",
+    questions: "الأسئلة",
+    hours: "ساعات",
+    progress: "التقدم",
+    your_perf: "أداؤك",
+    not_started: "لم تبدأ بعد — ابدأ الآن وخلي يومك ستريك 🔥",
+    start_subject: "ابدأ المادة →",
+    continue_subject: "تابع المادة →",
+
+    resume_chapter: "Resume Chapter",
+    subject_note: "هذه صفحة Demo — تقدر بعدين تربطها بفصول وأسئلة حقيقية.",
+    submit: "Submit",
   },
-  subjects: [
-    {
-      slug: "pediatric",
-      title: "Pediatric",
-      desc: "مفاهيم تمريض الأطفال بأسئلة مركّزة.",
-      chapters: 4,
-      questions: 247,
-      hours: 25,
-      perf: "50% • 1/2",
-      progress: 0,
-    },
-    {
-      slug: "fundamentals",
-      title: "Fundamentals of Nursing",
-      desc: "أساسيات ومهارات تمريض عامة لكل الممارسات.",
-      chapters: 7,
-      questions: 449,
-      hours: 45,
-      perf: "22% • 2/9",
-      progress: 0,
-    },
-    {
-      slug: "maternity",
-      title: "Maternity",
-      desc: "الحمل والولادة وما بعد الولادة والمضاعفات.",
-      chapters: 6,
-      questions: 300,
-      hours: 30,
-      perf: "26% • 66/251",
-      progress: 83,
-    },
-  ],
-  maternity: {
-    title: "Maternity",
-    desc: "Comprehensive maternity & obstetric nursing questions covering pregnancy, labor, delivery, postpartum care.",
-    pct: 83,
-    chapters: [
-      {
-        title: "Chapter 1",
-        desc: "Fundamental concepts: pregnancy signs, labor stages, complications, postpartum care.",
-        status: "in_progress",
-        remaining: 49,
-        last: "آخر محاولة: Feb 12, 2026 • 30% (15/50)",
-        primary: { label: "Start", href: "#/quiz/maternity-1" },
-      },
-      {
-        title: "Chapter 2",
-        desc: "Advanced: labor assessment, complications, postpartum care, fetal monitoring.",
-        status: "completed",
-        last: "آخر محاولة: Feb 10, 2026 • 58% (29/50)",
-      },
-      {
-        title: "Chapter 3",
-        desc: "Maternal-newborn essentials and priority interventions.",
-        status: "completed",
-        last: "آخر محاولة: Feb 08, 2026 • 62% (31/50)",
-      },
-    ],
-  },
-  quiz: {
-    id: "maternity-1",
-    meta: "Question 1 of 50",
-    pct: 2,
-    tag: "Maternity • Ch 1",
-    q: "Which of the following would be most important to include in the client's plan of care?",
-    options: [
-      { key: "A", text: "Daily weight" },
-      { key: "B", text: "Seizure precautions" },
-      { key: "C", text: "Right lateral positioning" },
-      { key: "D", text: "Stress reduction" },
-    ],
-    correct: "B",
-    explanation:
-      "Severe preeclampsia can progress to eclampsia (seizures). Elevated BP suggests CNS irritability, so seizure precautions are the priority.",
-  },
+
+  en: {
+    brand_tag: "Nursing • Exam Prep",
+    nav_dashboard: "Dashboard",
+    nav_subjects: "Subjects",
+    nav_try: "Try a question",
+    cta_start: "Get started",
+
+    trusted: "Trusted by 50,000+ nursing students",
+    hero_title_1: "Master nursing exams",
+    hero_title_2: "with confidence",
+    hero_sub: "Interactive quizzes, smart tracking, and personalized study paths to pass on your first try.",
+    hero_btn_1: "Start free",
+    hero_btn_2: "Try a question",
+    b1: "✅ 5,000+ questions",
+    b2: "📈 Real-time analytics",
+    b3: "🎯 Personalized plan",
+    preview_track: "Tracking",
+    preview_done: "32% completed",
+    preview_acc: "Accuracy",
+    preview_note: "Premium nursing UI ready to connect to your backend later.",
+
+    dash_title: "Dashboard",
+    dash_sub: "Quick snapshot of your progress",
+    go_subjects: "Go to subjects",
+    answered: "Questions answered",
+    accuracy: "Accuracy",
+    streak: "Streak",
+    continue_title: "Continue where you left off",
+    continue_btn: "Continue",
+
+    back_dash: "Back to dashboard",
+    back_to_dash_btn: "Back to Dashboard",
+    subjects_title: "Nursing Subjects",
+    subjects_sub: "Choose a subject to start studying",
+    back_subjects: "Back to subjects",
+
+    chapters: "Chapters",
+    questions: "Questions",
+    hours: "Hours",
+    progress: "Progress",
+    your_perf: "Your performance",
+    not_started: "Not started yet — begin now and keep a streak 🔥",
+    start_subject: "Start subject →",
+    continue_subject: "Continue subject →",
+
+    resume_chapter: "Resume Chapter",
+    subject_note: "This is a demo page — later you can connect real chapters and questions.",
+    submit: "Submit",
+  }
 };
 
-// ====== Local storage (mistakes / bookmarks) ======
-const LS_KEYS = { mistakes: "medquiz_mistakes", bookmarks: "medquiz_bookmarks", lang: "medquiz_lang" };
+let LANG = localStorage.getItem(LS_LANG) || "ar";
 
-function getList(key) {
-  try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch { return []; }
+function t(key){
+  return (I18N[LANG] && I18N[LANG][key]) ? I18N[LANG][key] : key;
 }
-function addToList(key, item) {
-  const list = getList(key);
-  list.unshift(item);
-  localStorage.setItem(key, JSON.stringify(list.slice(0, 30)));
-}
-function clearList(key) { localStorage.setItem(key, "[]"); }
 
-// ====== Render: Dashboard ======
-function renderDashboard() {
-  const d = DATA.dashboard;
-  document.getElementById("statAnswered").textContent = d.answered;
-  document.getElementById("statAccuracy").textContent = d.accuracy;
-  document.getElementById("statChapters").textContent = d.chaptersDone;
+function applyLang(lang){
+  LANG = lang;
+  localStorage.setItem(LS_LANG, lang);
 
-  document.getElementById("xpTotal").textContent = d.xpTotal;
-  document.getElementById("xpLevel").textContent = d.xpLevel;
-  document.getElementById("xpProgressText").textContent = `${d.xpTotal}/${d.xpNext}`;
-  document.getElementById("streakDays").textContent = d.streakDays;
+  document.documentElement.lang = lang === "en" ? "en" : "ar";
+  document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
 
-  const xpPct = Math.round((d.xpTotal / d.xpNext) * 100);
-  document.getElementById("xpProgress").style.width = `${xpPct}%`;
-
-  document.getElementById("continueMeta").textContent = d.continueMeta;
-
-  document.getElementById("goalDone").textContent = d.goalDone;
-  document.getElementById("goalTarget").textContent = d.goalTarget;
-  const goalPct = Math.round((d.goalDone / d.goalTarget) * 100);
-  document.getElementById("goalProgress").style.width = `${goalPct}%`;
-
-  // Weak areas
-  const weak = document.getElementById("weakAreas");
-  weak.innerHTML = "";
-  d.weakAreas.forEach(w => {
-    const row = document.createElement("div");
-    row.className = "listItem";
-    row.innerHTML = `
-      <div>
-        <div class="listItem__title">${w.label}</div>
-        <div class="listItem__meta">${w.subject} • ${w.accuracy}% accuracy</div>
-      </div>
-      <a class="btn btn--secondary" href="#/quiz/maternity-1">Train now</a>
-    `;
-    weak.appendChild(row);
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    el.textContent = t(key);
   });
 
-  // Recent activity
-  const recent = document.getElementById("recentActivity");
-  recent.innerHTML = "";
-  d.recent.forEach(r => {
-    const row = document.createElement("div");
-    row.className = "listItem";
-    row.innerHTML = `
-      <div style="flex:1; min-width:0">
-        <div class="listItem__title">${r.chapter}</div>
-        <div class="listItem__meta">${r.subject}</div>
-        <div class="progress" style="margin-top:10px;height:10px">
-          <div class="progress__bar" style="width:${r.progress}%"></div>
-        </div>
-      </div>
-      <a class="btn ${r.action === "resume" ? "btn--primary" : "btn--secondary"}"
-         href="${r.action === "resume" ? "#/quiz/maternity-1" : "#/subjects/maternity"}">
-         ${r.action === "resume" ? "Resume" : "Review mistakes"}
-      </a>
-    `;
-    recent.appendChild(row);
-  });
+  route(); // rerender dynamic pages
 }
 
-// ====== Render: Subjects ======
-function renderSubjects() {
+document.getElementById("toggleLang").addEventListener("click", () => {
+  applyLang(LANG === "ar" ? "en" : "ar");
+});
+
+// ====== Data (مواد مثل الصورة الثانية + صور خلفية) ======
+const SUBJECTS = [
+  {
+    slug: "pediatric",
+    title_ar: "تمريض الأطفال",
+    title_en: "Pediatric",
+    desc_ar: "أسئلة مركّزة في تمريض الأطفال والمفاهيم الأساسية والمتقدمة.",
+    desc_en: "Focused pediatric nursing practice covering fundamentals and advanced concepts.",
+    chapters: 4, questions: 247, hours: 25,
+    progress: 0, // 0 = جديد
+    perf_ar: "لم تبدأ بعد",
+    perf_en: "Not started yet",
+    wmSvg: svgBaby(),
+  },
+  {
+    slug: "psychiatric",
+    title_ar: "التمريض النفسي",
+    title_en: "Psychiatric Nursing",
+    desc_ar: "أسئلة حالات وتمارين تواصل ومهارات تقييم نفسي.",
+    desc_en: "Case-based questions for mental health assessment, communication, and safety.",
+    chapters: 2, questions: 55, hours: 6,
+    progress: 0,
+    perf_ar: "لم تبدأ بعد",
+    perf_en: "Not started yet",
+    wmSvg: svgBrain(),
+  },
+  {
+    slug: "fundamentals",
+    title_ar: "أساسيات التمريض",
+    title_en: "Fundamentals of Nursing",
+    desc_ar: "المهارات الأساسية والمفاهيم العامة الضرورية لكل الممارسات.",
+    desc_en: "Core principles and essential skills for nursing practice.",
+    chapters: 7, questions: 449, hours: 45,
+    progress: 0,
+    perf_ar: "لم تبدأ بعد",
+    perf_en: "Not started yet",
+    wmSvg: svgBook(),
+  },
+  {
+    slug: "maternity",
+    title_ar: "الأمومة والولادة",
+    title_en: "Maternity",
+    desc_ar: "الحمل والولادة وما بعد الولادة ومضاعفات شائعة.",
+    desc_en: "Pregnancy, labor, delivery, postpartum care, and common complications.",
+    chapters: 6, questions: 300, hours: 30,
+    progress: 83,
+    perf_ar: "26% دقة • 66 إجابة صحيحة",
+    perf_en: "26% accuracy • 66 correct answers",
+    wmSvg: svgHeart(),
+  },
+  {
+    slug: "pharmacology",
+    title_ar: "علم الأدوية",
+    title_en: "Pharmacology",
+    desc_ar: "جرعات، تداخلات، آثار جانبية، وأسئلة High-yield.",
+    desc_en: "Dosages, interactions, side effects, and high-yield drills.",
+    chapters: 2, questions: 89, hours: 9,
+    progress: 0,
+    perf_ar: "لم تبدأ بعد",
+    perf_en: "Not started yet",
+    wmSvg: svgPill(),
+  },
+  {
+    slug: "medical-surgical",
+    title_ar: "تمريض باطني جراحي",
+    title_en: "Medical Surgical",
+    desc_ar: "أكثر مادة شاملة: أجهزة الجسم، أولويات، وتمريض حالات.",
+    desc_en: "Broad med-surg practice: systems, priorities, and case nursing.",
+    chapters: 7, questions: 339, hours: 34,
+    progress: 0,
+    perf_ar: "لم تبدأ بعد",
+    perf_en: "Not started yet",
+    wmSvg: svgScalpel(),
+  },
+];
+
+function getText(ar, en){ return LANG === "en" ? en : ar; }
+
+// ====== Render Subjects (Premium cards + صور خلفية) ======
+function renderSubjects(){
   const grid = document.getElementById("subjectsGrid");
   grid.innerHTML = "";
 
-  DATA.subjects.forEach(s => {
+  SUBJECTS.forEach(s => {
+    const title = getText(s.title_ar, s.title_en);
+    const desc  = getText(s.desc_ar, s.desc_en);
+
+    const btnLabel = s.progress > 0 ? t("continue_subject") : t("start_subject");
+    const perfText = s.progress > 0 ? getText(s.perf_ar, s.perf_en) : t("not_started");
+    const progressChip = s.progress > 0 ? `<span class="chip">${t("progress")} • ${s.progress}%</span>` : `<span class="chip">${LANG === "en" ? "New" : "جديد"}</span>`;
+
     const card = document.createElement("div");
-    card.className = "card subjectCard";
+    card.className = "subjectCard";
+
     card.innerHTML = `
-      <div class="subjectCard__top">
-        <div>
-          <div class="subjectCard__title">${s.title}</div>
-          <div class="subjectCard__desc">${s.desc}</div>
-        </div>
-        <div class="badge ${s.progress > 0 ? "badge--accent" : "badge--neutral"}">
-          ${s.progress > 0 ? `${s.progress}%` : "New"}
+      <div class="subjectMedia subjectMedia--${s.slug}">
+        <div class="subjectMedia__wm">${s.wmSvg}</div>
+
+        <div class="subjectMedia__content">
+          <div class="subjectTopRow">
+            ${progressChip}
+            ${s.progress > 0 ? `<span class="chip">${LANG === "en" ? "83% complete" : "83% مكتمل"}</span>` : `<span class="chip">${LANG === "en" ? "Start now" : "ابدأ الآن"}</span>`}
+          </div>
+
+          <h3 class="subjectTitle">${title}</h3>
+          <p class="subjectDesc">${desc}</p>
         </div>
       </div>
 
-      ${s.progress > 0 ? `
-        <div>
-          <div class="mutedSmall">Progress</div>
-          <div class="progress" style="margin-top:8px">
+      <div class="subjectBody">
+        ${s.progress > 0 ? `
+          <div class="progress" style="margin-bottom:10px">
             <div class="progress__bar" style="width:${s.progress}%"></div>
           </div>
-        </div>
-      ` : ""}
+        ` : ""}
 
-      <div class="subjectMetrics">
-        <div class="metric">
-          <div class="metric__v">${s.chapters}</div>
-          <div class="metric__l">Chapters</div>
+        <div class="stats3">
+          <div class="statMini">
+            <div class="statMini__v">${s.chapters}</div>
+            <div class="statMini__l">${t("chapters")}</div>
+          </div>
+          <div class="statMini">
+            <div class="statMini__v">${s.questions}</div>
+            <div class="statMini__l">${t("questions")}</div>
+          </div>
+          <div class="statMini">
+            <div class="statMini__v">${s.hours}</div>
+            <div class="statMini__l">${t("hours")}</div>
+          </div>
         </div>
-        <div class="metric">
-          <div class="metric__v">${s.questions}</div>
-          <div class="metric__l">Questions</div>
+
+        <div class="perf">
+          <div class="perf__t">${t("your_perf")}</div>
+          <div class="perf__m">${perfText}</div>
         </div>
-        <div class="metric">
-          <div class="metric__v">${s.hours}</div>
-          <div class="metric__l">Hours</div>
+
+        <div class="cardBtnRow">
+          <a class="btn ${s.progress > 0 ? "btn--primary" : "btn--secondary"}" href="#/subject/${s.slug}">
+            ${btnLabel}
+          </a>
         </div>
       </div>
-
-      <div class="metric" style="text-align:right">
-        <div class="mutedSmall">Your performance</div>
-        <div style="font-weight:900; margin-top:6px">${s.perf}</div>
-      </div>
-
-      <a class="btn ${s.progress > 0 ? "btn--primary" : "btn--secondary"} w100"
-         href="#/subjects/${s.slug}">
-        ${s.progress > 0 ? "Continue subject →" : "Start subject →"}
-      </a>
     `;
+
     grid.appendChild(card);
   });
 }
 
-// ====== Render: Subject Details (Maternity example) ======
-function renderSubject(slug) {
-  // demo: we only fully render maternity; other subjects show a simple message
-  const titleEl = document.getElementById("subjectTitle");
-  const descEl = document.getElementById("subjectDesc");
-  const pctEl = document.getElementById("subjectPct");
-  const chaptersList = document.getElementById("chaptersList");
-
-  const resumeBtn = document.getElementById("resumeBtn");
-  resumeBtn.href = "#/quiz/maternity-1";
-
-  if (slug !== "maternity") {
-    titleEl.textContent = slug;
-    descEl.textContent = "قريبًا… سيتم إضافة فصول وبيانات حقيقية لهذه المادة.";
-    pctEl.textContent = "—";
-    chaptersList.innerHTML = `<div class="card">لا يوجد بيانات حالياً. جرّب مادة Maternity.</div>`;
-    renderMistakesAndBookmarks();
-    return;
-  }
-
-  const m = DATA.maternity;
-  titleEl.textContent = m.title;
-  descEl.textContent = m.desc;
-  pctEl.textContent = `${m.pct}% Complete`;
-
-  chaptersList.innerHTML = "";
-  m.chapters.forEach((ch, idx) => {
-    const row = document.createElement("div");
-    row.className = "chapterRow";
-
-    const statusBadge =
-      ch.status === "completed"
-        ? `<span class="badge badge--ok">Completed</span>`
-        : `<span class="badge badge--accent">In progress</span>`;
-
-    const right =
-      ch.status === "completed"
-        ? `
-          <div class="btnRow">
-            <button class="btn btn--secondary" type="button" data-action="review" data-ch="${ch.title}">Review mistakes</button>
-            <button class="btn btn--secondary" type="button" data-action="retake" data-ch="${ch.title}">Retake full</button>
-          </div>
-        `
-        : `
-          <div class="btnRow">
-            <span class="badge badge--accent">${ch.remaining} remaining</span>
-            <a class="btn btn--primary" href="${ch.primary.href}">${ch.primary.label}</a>
-          </div>
-        `;
-
-    row.innerHTML = `
-      <div class="chapterLeft">
-        <div class="chNum">${idx + 1}</div>
-        <div>
-          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap">
-            <div class="chapterTitle">${ch.title}</div>
-            ${statusBadge}
-          </div>
-          <div class="chapterDesc">${ch.desc}</div>
-          <div class="chapterLast">${ch.last}</div>
-        </div>
-      </div>
-      <div class="chapterRight">
-        ${right}
-      </div>
-    `;
-
-    // Hook buttons
-    row.addEventListener("click", (e) => {
-      const btn = e.target.closest("button");
-      if (!btn) return;
-      const action = btn.getAttribute("data-action");
-      const chTitle = btn.getAttribute("data-ch");
-      alert(`${action === "review" ? "Review mistakes" : "Retake full"} • ${chTitle} (Demo)`);
-    });
-
-    chaptersList.appendChild(row);
-  });
-
-  renderMistakesAndBookmarks();
+// ====== Subject Page (Demo placeholder) ======
+function renderSubject(slug){
+  const s = SUBJECTS.find(x => x.slug === slug);
+  document.getElementById("subjectTitle").textContent = s ? getText(s.title_ar, s.title_en) : "Subject";
+  document.getElementById("subjectDesc").textContent = s ? getText(s.desc_ar, s.desc_en) : "";
 }
 
-function renderMistakesAndBookmarks(){
-  const mistakesList = document.getElementById("mistakesList");
-  const bookmarksList = document.getElementById("bookmarksList");
+// ====== Quiz (Demo بسيط) ======
+const QUIZ = {
+  meta_ar: "سؤال 1 من 50",
+  meta_en: "Question 1 of 50",
+  pct: 2,
+  tag: "Maternity • Ch 1",
+  q_ar: "أي خيار هو الأكثر أهمية لإضافته لخطة الرعاية للمريض؟",
+  q_en: "Which of the following would be most important to include in the client's plan of care?",
+  options: [
+    { key:"A", ar:"قياس وزن يومي", en:"Daily weight" },
+    { key:"B", ar:"احتياطات التشنجات", en:"Seizure precautions" },
+    { key:"C", ar:"الاستلقاء على الجانب الأيمن", en:"Right lateral positioning" },
+    { key:"D", ar:"تقليل التوتر", en:"Stress reduction" },
+  ],
+  correct:"B",
+  exp_ar:"مقدمات الارتعاج الشديدة قد تتطور لارتعاج (تشنجات)، وارتفاع الضغط يدل على تهيّج بالجهاز العصبي المركزي، لذا احتياطات التشنجات أولوية.",
+  exp_en:"Severe preeclampsia can progress to eclampsia (seizures). Elevated BP suggests CNS irritability, so seizure precautions are the priority."
+};
 
-  const mistakes = getList(LS_KEYS.mistakes);
-  const bookmarks = getList(LS_KEYS.bookmarks);
-
-  mistakesList.innerHTML = mistakes.length ? "" : `<div class="hint">لا يوجد أخطاء محفوظة بعد.</div>`;
-  bookmarksList.innerHTML = bookmarks.length ? "" : `<div class="hint">لا يوجد أسئلة محفوظة بعد.</div>`;
-
-  mistakes.slice(0, 8).forEach(it => {
-    const div = document.createElement("div");
-    div.className = "listItem";
-    div.innerHTML = `
-      <div style="flex:1">
-        <div class="listItem__title">${it.tag || "Mistake"}</div>
-        <div class="listItem__meta">${it.q}</div>
-      </div>
-      <a class="btn btn--secondary" href="#/quiz/maternity-1">Practice</a>
-    `;
-    mistakesList.appendChild(div);
-  });
-
-  bookmarks.slice(0, 8).forEach(it => {
-    const div = document.createElement("div");
-    div.className = "listItem";
-    div.innerHTML = `
-      <div style="flex:1">
-        <div class="listItem__title">${it.tag || "Bookmark"}</div>
-        <div class="listItem__meta">${it.q}</div>
-      </div>
-      <a class="btn btn--secondary" href="#/quiz/maternity-1">Open</a>
-    `;
-    bookmarksList.appendChild(div);
-  });
-}
-
-// ====== Tabs in subject details ======
-document.querySelectorAll(".tab").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".tab").forEach(b => b.classList.remove("tab--active"));
-    btn.classList.add("tab--active");
-
-    const tab = btn.getAttribute("data-tab");
-    document.getElementById("tab-chapters").classList.toggle("hidden", tab !== "chapters");
-    document.getElementById("tab-mistakes").classList.toggle("hidden", tab !== "mistakes");
-    document.getElementById("tab-bookmarks").classList.toggle("hidden", tab !== "bookmarks");
-  });
-});
-
-// ====== Quiz ======
 let selected = null;
 let submitted = false;
 
-function renderQuiz() {
-  selected = null;
-  submitted = false;
+function renderQuiz(){
+  selected = null; submitted = false;
 
-  const q = DATA.quiz;
-  document.getElementById("qMeta").textContent = q.meta;
-  document.getElementById("qTag").textContent = q.tag;
-  document.getElementById("qText").textContent = q.q;
-  document.getElementById("qProgress").style.width = `${q.pct}%`;
+  document.getElementById("qMeta").textContent = (LANG==="en") ? QUIZ.meta_en : QUIZ.meta_ar;
+  document.getElementById("qTag").textContent = QUIZ.tag;
+  document.getElementById("qText").textContent = (LANG==="en") ? QUIZ.q_en : QUIZ.q_ar;
+  document.getElementById("qProgress").style.width = `${QUIZ.pct}%`;
 
   const options = document.getElementById("options");
   options.innerHTML = "";
+
   const submitBtn = document.getElementById("submitBtn");
   submitBtn.disabled = true;
   submitBtn.className = "btn btn--secondary";
+  submitBtn.textContent = t("submit");
 
   const resultBox = document.getElementById("resultBox");
   resultBox.classList.add("hidden");
   resultBox.innerHTML = "";
 
-  q.options.forEach(op => {
+  QUIZ.options.forEach(op => {
     const div = document.createElement("div");
     div.className = "opt";
     div.innerHTML = `
       <div class="optKey">${op.key}</div>
-      <div class="optText">${op.text}</div>
+      <div class="optText">${LANG==="en" ? op.en : op.ar}</div>
     `;
     div.addEventListener("click", () => {
       if (submitted) return;
       selected = op.key;
       [...options.children].forEach(c => c.classList.remove("opt--selected"));
       div.classList.add("opt--selected");
-
       submitBtn.disabled = false;
       submitBtn.className = "btn btn--primary";
     });
@@ -424,190 +360,96 @@ function renderQuiz() {
     if (!selected || submitted) return;
     submitted = true;
 
-    // Highlight correct/wrong
     [...options.children].forEach((node, idx) => {
-      const key = q.options[idx].key;
+      const key = QUIZ.options[idx].key;
       node.classList.remove("opt--selected");
-      if (key === q.correct) node.classList.add("opt--correct");
-      if (key === selected && key !== q.correct) node.classList.add("opt--wrong");
+      if (key === QUIZ.correct) node.classList.add("opt--correct");
+      if (key === selected && key !== QUIZ.correct) node.classList.add("opt--wrong");
     });
 
-    const isCorrect = selected === q.correct;
-
-    // Save mistake if wrong
-    if (!isCorrect) {
-      addToList(LS_KEYS.mistakes, { tag: q.tag, q: q.q, chosen: selected, correct: q.correct });
-    }
+    const ok = selected === QUIZ.correct;
 
     resultBox.classList.remove("hidden");
-    resultBox.className = `result ${isCorrect ? "result--ok" : "result--bad"}`;
+    resultBox.className = `result ${ok ? "result--ok" : "result--bad"}`;
     resultBox.innerHTML = `
-      <div class="resultTitle">${isCorrect ? "✅ Correct" : "❌ Incorrect"}</div>
-      <div class="resultText">${q.explanation}</div>
-      <div class="resultActions">
-        <div style="display:flex; gap:10px; flex-wrap:wrap">
-          <button class="btn btn--secondary" id="bookmarkBtn" type="button">Bookmark</button>
-          <button class="btn btn--secondary" id="reviewBtn" type="button">Review mistakes</button>
-        </div>
-        <button class="btn btn--primary" id="nextBtn" type="button">Next question →</button>
-      </div>
+      <div class="resultTitle">${ok ? "✅ " + (LANG==="en" ? "Correct" : "صحيح") : "❌ " + (LANG==="en" ? "Incorrect" : "خطأ")}</div>
+      <div class="resultText">${LANG==="en" ? QUIZ.exp_en : QUIZ.exp_ar}</div>
     `;
-
-    document.getElementById("bookmarkBtn").onclick = () => {
-      addToList(LS_KEYS.bookmarks, { tag: q.tag, q: q.q });
-      alert("Saved to bookmarks ✅");
-    };
-
-    document.getElementById("reviewBtn").onclick = () => {
-      location.hash = "#/subjects/maternity";
-      setTimeout(() => {
-        document.querySelector('[data-tab="mistakes"]').click();
-      }, 50);
-    };
-
-    document.getElementById("nextBtn").onclick = () => {
-      renderQuiz(); // demo: rerender same question
-    };
   };
-}
+};
 
 // ====== Router ======
-function parseRoute() {
+function parseRoute(){
   const h = (location.hash || "#/").replace("#", "");
-  const parts = h.split("/").filter(Boolean);
-  return parts;
+  return h.split("/").filter(Boolean);
 }
 
-function route() {
+function route(){
   const parts = parseRoute();
   const [root, sub] = parts;
 
-  if (!root) {
-    showView("landing");
-    return;
-  }
+  if (!root) { showView("landing"); return; }
 
-  if (root === "dashboard") {
-    showView("dashboard");
-    renderDashboard();
-    return;
-  }
+  if (root === "dashboard") { showView("dashboard"); return; }
 
-  if (root === "subjects" && !sub) {
-    showView("subjects");
-    renderSubjects();
-    return;
-  }
+  if (root === "subjects") { showView("subjects"); renderSubjects(); return; }
 
-  if (root === "subjects" && sub) {
-    showView("subject");
-    renderSubject(sub);
-    return;
-  }
+  if (root === "subject" && sub) { showView("subject"); renderSubject(sub); return; }
 
-  if (root === "quiz") {
-    showView("quiz");
-    renderQuiz();
-    return;
-  }
+  if (root === "quiz") { showView("quiz"); renderQuiz(); return; }
 
-  // fallback
   showView("landing");
 }
 
-// ====== Language toggle (simple) ======
-const i18n = {
-  ar: {
-    dash_title: "أهلًا فيك 👋",
-    dash_sub: "جاهز تكمل دراستك؟",
-    xp_label: "XP / المستوى",
-    xp_hint: "اكسب XP بالإجابة على الأسئلة وإكمال الفصول. حافظ على الـ Streak لزيادة التحفيز.",
-    level: "المستوى",
-    days: "أيام",
-    continue_title: "تابع من آخر مكان وقفت فيه",
-    continue_btn: "Continue",
-    answered: "الأسئلة المجابة",
-    accuracy: "الدقة",
-    chapters_done: "الفصول المكتملة",
-    today_goal: "هدف اليوم",
-    goal_hint: "التزم يوميًا—التحسّن يتراكم بسرعة.",
-    start_questions: "ابدأ أسئلة",
-    weak_areas: "نقاط الضعف",
-    train_smart: "Train smart",
-    view_all_progress: "عرض كل التقدم →",
-    recent_activity: "آخر النشاط",
-    view_all: "عرض الكل",
-    subjects_title: "مواد التمريض",
-    subjects_sub: "اختر مادة وابدأ المذاكرة",
-    back_subjects: "رجوع للمواد",
-    resume_chapter: "Resume Chapter",
-    tab_chapters: "Chapters",
-    tab_mistakes: "Mistakes",
-    tab_bookmarks: "Bookmarks",
-    mistakes_title: "أخطائي",
-    mistakes_hint: "هنا بتظهر الأسئلة اللي غلطت فيها (Mock حالياً) — جاهز تربطه بقاعدة بيانات.",
-    bookmarks_title: "المحفوظات",
-    bookmarks_hint: "احفظ أسئلة “High-yield” للمراجعة قبل الامتحان.",
-    back_dash: "رجوع للوحة التحكم",
-    submit: "Submit",
-  },
-  en: {
-    dash_title: "Welcome back 👋",
-    dash_sub: "Ready to continue your studies?",
-    xp_label: "XP / Level",
-    xp_hint: "Earn XP by answering questions and completing chapters. Keep your streak for momentum.",
-    level: "Level",
-    days: "days",
-    continue_title: "Continue where you left off",
-    continue_btn: "Continue",
-    answered: "Questions answered",
-    accuracy: "Accuracy",
-    chapters_done: "Chapters done",
-    today_goal: "Today's goal",
-    goal_hint: "Stay consistent—small daily wins compound fast.",
-    start_questions: "Start questions",
-    weak_areas: "Weak areas",
-    train_smart: "Train smart",
-    view_all_progress: "View all progress →",
-    recent_activity: "Recent activity",
-    view_all: "View all",
-    subjects_title: "Nursing Subjects",
-    subjects_sub: "Choose a subject to start studying",
-    back_subjects: "Back to subjects",
-    resume_chapter: "Resume Chapter",
-    tab_chapters: "Chapters",
-    tab_mistakes: "Mistakes",
-    tab_bookmarks: "Bookmarks",
-    mistakes_title: "Mistakes",
-    mistakes_hint: "This section shows your wrong answers (mock). Hook it to your backend later.",
-    bookmarks_title: "Bookmarks",
-    bookmarks_hint: "Save high-yield questions for quick review.",
-    back_dash: "Back to dashboard",
-    submit: "Submit",
-  }
-};
+window.addEventListener("hashchange", route);
 
-function applyLang(lang){
-  const dict = i18n[lang] || i18n.ar;
-  document.documentElement.lang = lang === "en" ? "en" : "ar";
-  document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
-
-  document.querySelectorAll("[data-i18n]").forEach(el => {
-    const key = el.getAttribute("data-i18n");
-    if (dict[key]) el.textContent = dict[key];
-  });
-
-  localStorage.setItem(LS_KEYS.lang, lang);
-  // rerender current view for fresh labels
-  route();
+// ====== Watermark SVGs ======
+function svgBaby(){
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 21c4.4 0 8-3.6 8-8a8 8 0 0 0-16 0c0 4.4 3.6 8 8 8Z"/>
+    <path d="M9 10h0M15 10h0"/>
+    <path d="M9.5 14c1.2 1.3 3.8 1.3 5 0"/>
+    <path d="M8.2 6.8C9.7 5.1 11.6 4.3 13.8 4.4"/>
+  </svg>`;
+}
+function svgBrain(){
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 4c-2 0-4 1.7-4 3.8 0 1.2.5 2.2 1.4 2.9C5.5 11.4 5 12.5 5 13.8 5 16 6.8 18 9 18"/>
+    <path d="M15 4c2 0 4 1.7 4 3.8 0 1.2-.5 2.2-1.4 2.9.9.7 1.4 1.8 1.4 3.1 0 2.2-1.8 4.2-4 4.2"/>
+    <path d="M9 4c1 0 2 .5 2.5 1.4.5-.9 1.5-1.4 2.5-1.4"/>
+    <path d="M12 5.4V18"/>
+    <path d="M7.5 10.5h3M13.5 10.5h3"/>
+  </svg>`;
+}
+function svgBook(){
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5C4.7 20 4 19.3 4 18.5V5.5Z"/>
+    <path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5V5.5Z"/>
+    <path d="M7 7h2M7 10h2"/>
+  </svg>`;
+}
+function svgHeart(){
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 21s-7-4.6-9.3-9C1 8 3 5 6.5 5c2 0 3.4 1.2 4.2 2.4C11.5 6.2 12.9 5 14.9 5 18.4 5 20.4 8 21.3 12c-2.3 4.4-9.3 9-9.3 9Z"/>
+    <path d="M3 13h5l2-4 2 8 2-4h5"/>
+  </svg>`;
+}
+function svgPill(){
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 21a6 6 0 0 1-4.2-10.2l5.6-5.6A6 6 0 1 1 19.8 13l-5.6 5.6A6 6 0 0 1 10 21Z"/>
+    <path d="M8 12l6 6"/>
+  </svg>`;
+}
+function svgScalpel(){
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 20l7-7"/>
+    <path d="M13 11l7-7"/>
+    <path d="M9 15l-4 4"/>
+    <path d="M14 10l-4-4 2-2 4 4"/>
+    <path d="M16 8l2-2 2 2-2 2"/>
+  </svg>`;
 }
 
-document.getElementById("toggleLang").addEventListener("click", () => {
-  const current = localStorage.getItem(LS_KEYS.lang) || "ar";
-  applyLang(current === "ar" ? "en" : "ar");
-});
-
 // init
-window.addEventListener("hashchange", route);
-applyLang(localStorage.getItem(LS_KEYS.lang) || "ar");
+applyLang(LANG);
 route();
