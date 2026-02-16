@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>MedQuiz — Nursing Exam Prep</title>
+  <meta name="description" content="واجهة فخمة لموقع أسئلة مزاولة تمريض/طب: Dashboard + Subjects + Chapters + Quiz">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="brand" href="#/">
+        <span class="brand__logo" aria-hidden="true">⚕️</span>
+        <span class="brand__name">MedQuiz</span>
+        <span class="brand__tag">Nursing • Exam Prep</span>
+      </a>
+
+      <nav class="nav">
+        <a class="nav__link" href="#/dashboard">لوحة التحكم</a>
+        <a class="nav__link" href="#/subjects">المواد</a>
+        <a class="nav__link" href="#/quiz/maternity-1">سؤال تجريبي</a>
+      </nav>
+
+      <div class="topbar__actions">
+        <button id="toggleLang" class="btn btn--ghost" type="button" title="تبديل اللغة">
+          AR / EN
+        </button>
+        <a class="btn btn--primary" href="#/dashboard">ابدأ الآن</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main">
+    <!-- LANDING -->
+    <section id="view-landing" class="view">
+      <div class="hero">
+        <div class="hero__left">
+          <div class="pill">
+            <span class="dot"></span>
+            موثوق من +50,000 طالب تمريض
+          </div>
+
+          <h1 class="hero__title">
+            حضّر لمزاولة التمريض
+            <span class="hero__titleGradient">بثقة وذكاء</span>
+          </h1>
+
+          <p class="hero__subtitle">
+            أسئلة تفاعلية + تتبع تقدّم + توصيات ذكية تساعدك تتجاوز الامتحان من أول محاولة.
+          </p>
+
+          <div class="hero__cta">
+            <a class="btn btn--primary btn--lg" href="#/dashboard">ابدأ مجانًا</a>
+            <a class="btn btn--secondary btn--lg" href="#/quiz/maternity-1">جرّب سؤال الآن</a>
+          </div>
+
+          <div class="hero__bullets">
+            <div class="bullet">✅ 5,000+ سؤال</div>
+            <div class="bullet">📈 تحليلات مباشرة</div>
+            <div class="bullet">🎯 خطة دراسة شخصية</div>
+          </div>
+        </div>
+
+        <div class="hero__right">
+          <div class="previewCard">
+            <div class="previewCard__top">
+              <div class="badge badge--ok">#1 Rated</div>
+              <div class="badge badge--accent">98% Pass Rate</div>
+            </div>
+
+            <div class="previewCard__block">
+              <div class="muted">متابعة</div>
+              <div class="big">Maternity • Chapter 1</div>
+              <div class="progress">
+                <div class="progress__bar" style="width:32%"></div>
+              </div>
+              <div class="mutedSmall">32% مكتمل</div>
+            </div>
+
+            <div class="grid2">
+              <div class="mini">
+                <div class="mutedSmall">الدقة</div>
+                <div class="mini__value">78%</div>
+              </div>
+              <div class="mini">
+                <div class="mutedSmall">Streak</div>
+                <div class="mini__value">7 أيام</div>
+              </div>
+            </div>
+
+            <div class="previewCard__note">
+              تصميم طبي داكن “Premium” جاهز للتطوير وربط API لاحقًا.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="view-dashboard" class="view hidden">
+      <div class="pageHead">
+        <div>
+          <h2 class="pageTitle" data-i18n="dash_title">أهلًا فيك 👋</h2>
+          <p class="muted" data-i18n="dash_sub">جاهز تكمل دراستك؟</p>
+        </div>
+        <div class="rightStack">
+          <div class="xpCard">
+            <div class="xpTop">
+              <div>
+                <div class="mutedSmall" data-i18n="xp_label">XP / المستوى</div>
+                <div class="xpValue"><span id="xpTotal">240</span> XP</div>
+                <div class="mutedSmall">
+                  <span data-i18n="level">المستوى</span> <b id="xpLevel">2</b> • <span id="xpProgressText">240/300</span>
+                </div>
+              </div>
+              <div class="streak">
+                🔥 <b id="streakDays">3</b> <span data-i18n="days">أيام</span>
+              </div>
+            </div>
+            <div class="progress">
+              <div id="xpProgress" class="progress__bar" style="width:80%"></div>
+            </div>
+            <div class="hint" data-i18n="xp_hint">
+              اكسب XP بالإجابة على الأسئلة وإكمال الفصول. حافظ على الـ Streak لزيادة التحفيز.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card callout">
+        <div>
+          <div class="callout__title" data-i18n="continue_title">تابع من آخر مكان وقفت فيه</div>
+          <div class="muted" id="continueMeta">Maternity • Chapter 1 • 49 remaining</div>
+        </div>
+        <a class="btn btn--primary btn--lg" href="#/subjects/maternity" data-i18n="continue_btn">Continue</a>
+      </div>
+
+      <div class="grid3">
+        <div class="card stat">
+          <div class="mutedSmall" data-i18n="answered">الأسئلة المجابة</div>
+          <div class="stat__value" id="statAnswered">278</div>
+        </div>
+        <div class="card stat">
+          <div class="mutedSmall" data-i18n="accuracy">الدقة</div>
+          <div class="stat__value"><span id="statAccuracy">30</span>%</div>
+        </div>
+        <div class="card stat">
+          <div class="mutedSmall" data-i18n="chapters_done">الفصول المكتملة</div>
+          <div class="stat__value" id="statChapters">5</div>
+        </div>
+      </div>
+
+      <div class="grid3">
+        <div class="card">
+          <div class="cardHead">
+            <h3 data-i18n="today_goal">هدف اليوم</h3>
+            <div class="badge badge--neutral"><span id="goalDone">10</span>/<span id="goalTarget">20</span></div>
+          </div>
+          <div class="progress">
+            <div id="goalProgress" class="progress__bar" style="width:50%"></div>
+          </div>
+          <p class="hint" data-i18n="goal_hint">التزم يوميًا—التحسّن يتراكم بسرعة.</p>
+          <a class="btn btn--secondary w100" href="#/quiz/maternity-1" data-i18n="start_questions">ابدأ أسئلة</a>
+        </div>
+
+        <div class="card">
+          <div class="cardHead">
+            <h3 data-i18n="weak_areas">نقاط الضعف</h3>
+            <div class="badge badge--accent" data-i18n="train_smart">Train smart</div>
+          </div>
+          <div id="weakAreas" class="list"></div>
+          <a class="btn btn--ghost w100" href="#/subjects" data-i18n="view_all_progress">عرض كل التقدم →</a>
+        </div>
+
+        <div class="card">
+          <div class="cardHead">
+            <h3 data-i18n="recent_activity">آخر النشاط</h3>
+            <a class="link" href="#/subjects" data-i18n="view_all">عرض الكل</a>
+          </div>
+          <div id="recentActivity" class="list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBJECTS -->
+    <section id="view-subjects" class="view hidden">
+      <div class="pageHead">
+        <div>
+          <h2 class="pageTitle" data-i18n="subjects_title">مواد التمريض</h2>
+          <p class="muted" data-i18n="subjects_sub">اختر مادة وابدأ المذاكرة</p>
+        </div>
+      </div>
+
+      <div id="subjectsGrid" class="subjectsGrid"></div>
+    </section>
+
+    <!-- SUBJECT DETAILS -->
+    <section id="view-subject" class="view hidden">
+      <div class="subjectTop">
+        <a class="link" href="#/subjects">← <span data-i18n="back_subjects">رجوع للمواد</span></a>
+        <a class="btn btn--primary btn--lg" id="resumeBtn" href="#/quiz/maternity-1" data-i18n="resume_chapter">Resume Chapter</a>
+      </div>
+
+      <div class="card subjectHeader">
+        <div>
+          <h2 class="pageTitle" id="subjectTitle">Maternity</h2>
+          <p class="muted" id="subjectDesc"></p>
+        </div>
+        <div class="badge badge--accent" id="subjectPct">83% Complete</div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab tab--active" data-tab="chapters" data-i18n="tab_chapters">Chapters</button>
+        <button class="tab" data-tab="mistakes" data-i18n="tab_mistakes">Mistakes</button>
+        <button class="tab" data-tab="bookmarks" data-i18n="tab_bookmarks">Bookmarks</button>
+      </div>
+
+      <div id="tab-chapters" class="tabPane">
+        <div id="chaptersList" class="stack"></div>
+      </div>
+
+      <div id="tab-mistakes" class="tabPane hidden">
+        <div class="card">
+          <h3 data-i18n="mistakes_title">أخطائي</h3>
+          <p class="hint" data-i18n="mistakes_hint">هنا بتظهر الأسئلة اللي غلطت فيها (Mock حالياً) — جاهز تربطه بقاعدة بيانات.</p>
+          <div id="mistakesList" class="stack"></div>
+        </div>
+      </div>
+
+      <div id="tab-bookmarks" class="tabPane hidden">
+        <div class="card">
+          <h3 data-i18n="bookmarks_title">المحفوظات</h3>
+          <p class="hint" data-i18n="bookmarks_hint">احفظ أسئلة “High-yield” للمراجعة قبل الامتحان.</p>
+          <div id="bookmarksList" class="stack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="view-quiz" class="view hidden">
+      <a class="link" href="#/dashboard">← <span data-i18n="back_dash">رجوع للوحة التحكم</span></a>
+
+      <div class="quizWrap">
+        <div class="card quizCard">
+          <div class="quizTop">
+            <div>
+              <div class="mutedSmall" id="qMeta">Question 1 of 50</div>
+              <div class="progress progress--thin">
+                <div id="qProgress" class="progress__bar" style="width:2%"></div>
+              </div>
+            </div>
+            <div class="badge badge--accent" id="qTag">Maternity • Ch 1</div>
+          </div>
+
+          <h2 class="quizQ" id="qText"></h2>
+
+          <div id="options" class="options"></div>
+
+          <div class="quizActions">
+            <button id="submitBtn" class="btn btn--secondary" type="button" disabled data-i18n="submit">Submit</button>
+          </div>
+
+          <div id="resultBox" class="result hidden"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
